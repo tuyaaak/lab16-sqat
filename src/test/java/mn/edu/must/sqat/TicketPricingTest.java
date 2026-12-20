@@ -124,4 +124,18 @@ class TicketPricingTest {
     void finalPriceInvalidAgeThrows(int age) {
         assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(age, false, 1));
     }
+
+    @ParameterizedTest(name = "basePrice({0}) = {1}")
+    @CsvSource({"1, 0", "11, 5000", "40, 10000", "90, 4000"})
+    @DisplayName("basePrice: ангиудын дундах утгууд")
+    void basePriceMidRange(int age, int expected) {
+        assertEquals(expected, tp.basePrice(age));
+    }
+
+    @ParameterizedTest(name = "finalPrice(30, true, group={0}) = {1}")
+    @CsvSource({"9, 12000", "10, 10200", "11, 10200"})
+    @DisplayName("finalPrice: амралтын өдрийн бүлгийн хөнгөлөлтийн зааг")
+    void finalPriceWeekendGroupBoundary(int groupSize, int expected) {
+        assertEquals(expected, tp.finalPrice(30, true, groupSize));
+    }
 }
